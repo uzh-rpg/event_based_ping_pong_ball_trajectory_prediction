@@ -60,7 +60,9 @@ def do_dbscan(
     events_data_normalized = copy.deepcopy(events_data[:, :-1]).astype(np.float64)
     events_data_normalized[:, 0] = events_data_normalized[:, 0] / event_img_resolution[0]
     events_data_normalized[:, 1] = events_data_normalized[:, 1] / event_img_resolution[1]
-    events_data_normalized[:, 2] = (events_data_normalized[:, 2] - np.min(events_data_normalized[:, 2])) / (np.max(events_data_normalized[:, 2]) - np.min(events_data_normalized[:, 2]))
+    t_span = np.max(events_data_normalized[:, 2]) - np.min(events_data_normalized[:, 2])
+    # All events at the same timestamp: 0/0 would give NaN, which DBSCAN rejects
+    events_data_normalized[:, 2] = (events_data_normalized[:, 2] - np.min(events_data_normalized[:, 2])) / t_span if t_span > 0 else 0.0
     events_data_normalized[:, -1] = events_data_normalized[:, -1] / (time_window * scale_time_factor)
 
     # Perform DBSCAN clustering
