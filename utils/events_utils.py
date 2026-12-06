@@ -24,6 +24,9 @@ def load_event_data_dvs(reader):
     return events_store
 
 def get_filtered_events_store(blurred_mask, input_events, visualizer):
+    # Use the magnitude of the mask so that the background (0) stays at 0 after the min-shift below
+    # (with a signed mask the minimum is negative and the whole background would be kept)
+    blurred_mask = np.abs(blurred_mask)
     # Normalize the blurred mask to the range [0, 255]
     blurred_mask = 255 * ((blurred_mask - np.min(blurred_mask)) / (np.max(blurred_mask) - np.min(blurred_mask)))
 
