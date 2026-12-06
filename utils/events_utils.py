@@ -65,6 +65,11 @@ def get_filtered_events_store(blurred_mask, input_events, visualizer):
                 ]
             )
 
+    # No event lies on a pixel kept by the mask (e.g. the mask only covers motion-compensated
+    # positions that hold no raw events): return an empty store instead of failing on a 1-D array
+    if len(events_filt) == 0:
+        return filtered_event_store, 0
+
     # Sort the filtered events by timestamp and push them to the filtered event store
     events_filt = np.array(events_filt)
     events_filt = events_filt[events_filt[:, 0].argsort()]

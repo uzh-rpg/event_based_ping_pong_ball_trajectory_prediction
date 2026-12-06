@@ -250,9 +250,15 @@ def run_ball_trajectory_prediction(args, config):
             threshold = thresh_0 * warp_norm + thresh_1
             normalized_mean_timestamp_image[np.abs(normalized_mean_timestamp_image) < threshold] = 0
 
+            # No moving pixel left: the mask normalization would divide 0 by 0 and keep the whole crop
+            if np.all(normalized_mean_timestamp_image == 0):
+                continue
+
             # Apply Gaussian blur to the filtered normalized mean timestamp image not to throw away potential events belonging to the ball
             blurred_mask = gaussian_filter(normalized_mean_timestamp_image, sigma=1.2)
             filtered_event_store, num_events_dyn_obj = get_filtered_events_store(blurred_mask, cropped_events_batch, visualizer)
+            if num_events_dyn_obj == 0:
+                continue
             event_counts["num_events_dyn_obj"] = num_events_dyn_obj
 
             # Run DBSCAN 
