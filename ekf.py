@@ -129,6 +129,11 @@ def bootstrap_initial_state_from_EKF(measurements, dt, dynamics_config, ekf_conf
         Q = np.eye(6) * sigma_Q
         R = np.eye(6) * sigma_R
 
+    # With a single measurement there is nothing to filter: the bootstrapped state is the
+    # initial state itself (otherwise empty arrays are returned and callers crash on [-1])
+    if N == 1:
+        return np.array([state[:3]]), np.array([state[3:6]])
+
     has_bounced = False
     for i in range(1, N):
         state, P, has_bounced = ekf_predict(state, P, dt, omega, Q, dynamics_config["height_table"], has_bounced, dynamics_config, model_type, bounce_factor)

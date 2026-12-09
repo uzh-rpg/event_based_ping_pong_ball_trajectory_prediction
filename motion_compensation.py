@@ -123,6 +123,8 @@ class NormalizedMeanTimestampImage:
 
         deltaT = (events.timestamps()[-1] - events.timestamps()[0]) * 1e-6
         self.normalized_mean_timestamp_image = (self.normalized_mean_timestamp_image - mean_rel_ts) / deltaT
+        # Pixels without events carry no timestamp: keep them at 0 (background) instead of -mean_rel_ts/deltaT
+        self.normalized_mean_timestamp_image[event_count == 0] = 0.0
 
         # Update the most recent event timestamp
         self.most_recent_event_ts = events.timestamps()[-1] * 1e-6
