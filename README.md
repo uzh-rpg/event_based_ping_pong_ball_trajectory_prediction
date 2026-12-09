@@ -99,7 +99,7 @@ dataset_folder/
   ```
   then `./data/` should contain `aria_recording.vrs`, `eye_gaze/`, and `slam/`, and `game_sequence_test_1/` should contain `config.yml`.
 
-- You can download the `dataset_folder` from: [this link](https://www.swisstransfer.com/d/6edf5a5b-55e5-4d73-83bb-5bee140e47cb)
+- You can download the `dataset_folder` from: [this link](https://download.ifi.uzh.ch/rpg/web/datasets/event_based_ping_pong/dataset_final.zip)
 - The `game_sequence_test_1` example can be unzipped from `data/game_sequence_test_1.zip`.
 
 #### Model Path Configuration
